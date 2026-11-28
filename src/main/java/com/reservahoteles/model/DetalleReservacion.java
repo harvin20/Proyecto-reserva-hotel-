@@ -46,4 +46,5 @@ public class DetalleReservacion {
     public Habitacion getHabitacion() { return habitacion; }
     public BigDecimal getTarifaPorNoche() { return tarifaPorNoche; }
     public Integer getNumeroHuespedes() { return numeroHuespedes; }
+    public void setNumeroHuespedes(Integer numeroHuespedes) { this.numeroHuespedes = numeroHuespedes; }
 }
