@@ -13,8 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("local")
-class CrudHttpTest {
-    @Autowired TestRestTemplate http;
+class CrudHttpTest extends AuthenticatedHttpTest {
     @Autowired JdbcTemplate sql;
 
     Map<String, Object> habitacion(String numero, int tarifa, boolean activa) {

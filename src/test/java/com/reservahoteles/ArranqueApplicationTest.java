@@ -11,8 +11,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("local")
-class ArranqueApplicationTest {
-    @Autowired TestRestTemplate http;
+class ArranqueApplicationTest extends AuthenticatedHttpTest {
 
     @Test
     void arrancaServidorYRespondeEstadoPorHttp() {
