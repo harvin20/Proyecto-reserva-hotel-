@@ -35,4 +35,7 @@ bin/
 .vscode/
 
 ### Mac OS ###
+
 .DS_Store
+/database/datos-ejemplo.sql
+/examples/dia4/
