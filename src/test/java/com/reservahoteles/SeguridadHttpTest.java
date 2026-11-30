@@ -101,7 +101,6 @@ class SeguridadHttpTest extends ApiTestBase {
         assertThat(pedir(HttpMethod.POST, "/api/habitaciones", token, datos).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
         assertThat(pedir(HttpMethod.PUT, "/api/habitaciones/999999", token, datos).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
         assertThat(pedir(HttpMethod.DELETE, "/api/habitaciones/999999", token, null).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
-        // El filtro consulta el rol actual en BD; no confia en un rol enviado por el cliente.
         usuario.setRol(Rol.ADMIN);
         usuarios.saveAndFlush(usuario);
         var creada = pedir(HttpMethod.POST, "/api/habitaciones", token, datos);
@@ -123,15 +122,14 @@ class SeguridadHttpTest extends ApiTestBase {
         assertThat(pedir(HttpMethod.GET, "/api/estado", token, null).getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
         usuarios.deleteById(usuario.getId());
         assertThat(pedir(HttpMethod.GET, "/api/estado", token, null).getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
-        // El cleanup tolera que el usuario ya se haya eliminado.
     }
 
     @Test
     void rutasSwaggerSonPublicasYElRestoRequiereAutenticacion() {
-        // Swagger aun no esta instalado: estas rutas devuelven 404, no 401/403.
-        for (String ruta : List.of("/swagger-ui.html", "/swagger-ui/index.html", "/v3/api-docs", "/v3/api-docs/swagger-config")) {
-            assertThat(pedir(HttpMethod.GET, ruta, null, null).getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        for (String ruta : List.of("/v3/api-docs", "/v3/api-docs/swagger-config")) {
+            assertThat(pedir(HttpMethod.GET, ruta, null, null).getStatusCode()).isEqualTo(HttpStatus.OK);
         }
+        assertThat(http.getForEntity("/swagger-ui/index.html", String.class).getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(pedir(HttpMethod.GET, "/api/ruta-inexistente", null, null).getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
         assertThat(pedir(HttpMethod.GET, "/api/ruta-inexistente", jwt.generateToken(username), null).getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
     }
